@@ -293,9 +293,11 @@ function taskRow(t, dateKey = null) {
   if (t.done) cls.push('task--done');
   if (t.priority === 'high') cls.push('task--high');
   if (t.priority === 'low')  cls.push('task--low');
+  if (t.priority === 'test') cls.push('task--test');
 
   const span = store.spanOf(t);
   const tags = [];
+  if (t.priority === 'test') tags.push('<span class="task-tag task-tag--test"><i class="bi bi-pencil-square"></i>Test</span>');
   if (span > 1) {
     cls.push('task--multi');
     if (dateKey && t.date) {

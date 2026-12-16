@@ -76,7 +76,7 @@ function ruleCard(rule, today) {
         <div class="row-wrap">
           <span class="rule-title">${esc(rule.title)}</span>
           ${rule.course ? `<span class="badge badge--info">${esc(rule.course)}</span>` : ''}
-          ${rule.priority === 'high' ? '<span class="badge badge--danger">High</span>' : ''}
+          ${rule.priority === 'high' ? '<span class="badge badge--danger">High</span>' : rule.priority === 'test' ? '<span class="badge badge--test">Test</span>' : ''}
           ${active ? '' : '<span class="badge badge--neutral">Paused</span>'}
         </div>
         <div class="rule-desc">${esc(meta.join(' · '))}</div>
@@ -255,6 +255,7 @@ export function openRuleEditor(rule = null) {
             <option value="low">Low</option>
             <option value="normal">Normal</option>
             <option value="high">High</option>
+            <option value="test">Test / quiz</option>
           </select>
         </div>
 

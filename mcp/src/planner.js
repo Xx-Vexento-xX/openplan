@@ -38,7 +38,7 @@ function checkDate(key, label = 'date') {
   return key;
 }
 
-const PRIORITIES = ['low', 'normal', 'high'];
+const PRIORITIES = ['low', 'normal', 'high', 'test'];
 
 /** store.spanOf / store.taskEnd: a multi-day task stores how many days it
  *  covers, and shows on each of them. */
@@ -239,7 +239,7 @@ export function updateTask(state, id, patch) {
   if (patch.minutes !== undefined) next.minutes = Number(patch.minutes) || 0;
   if (patch.course !== undefined) next.course = patch.course;
   if (patch.priority !== undefined) {
-    if (!PRIORITIES.includes(patch.priority)) throw new ToolError('priority must be low, normal or high.');
+    if (!PRIORITIES.includes(patch.priority)) throw new ToolError('priority must be low, normal, high or test.');
     next.priority = patch.priority;
   }
   if (patch.date !== undefined && patch.date !== t.date) {
@@ -377,7 +377,7 @@ function applyRule(rule, f) {
   if (f.end !== undefined) next.end = checkDate(f.end, 'end');
   if (next.end && next.start && next.end < next.start) throw new ToolError('end is before start.');
   if (f.priority !== undefined) {
-    if (!PRIORITIES.includes(f.priority)) throw new ToolError('priority must be low, normal or high.');
+    if (!PRIORITIES.includes(f.priority)) throw new ToolError('priority must be low, normal, high or test.');
     next.priority = f.priority;
   }
   for (const k of ['course', 'notes']) if (f[k] !== undefined) next[k] = f[k];
@@ -495,7 +495,7 @@ export function updateAssignment(state, id, patch) {
   if (patch.due !== undefined) next.due = checkDate(patch.due, 'due');
   if (patch.estMin !== undefined) next.estMin = Number(patch.estMin) || 0;
   if (patch.priority !== undefined) {
-    if (!PRIORITIES.includes(patch.priority)) throw new ToolError('priority must be low, normal or high.');
+    if (!PRIORITIES.includes(patch.priority)) throw new ToolError('priority must be low, normal, high or test.');
     next.priority = patch.priority;
   }
   const changes = [];

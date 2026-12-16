@@ -460,6 +460,16 @@ test('plan_schoology_assignment plans once, then refuses to replan', async () =>
   assert.match(after.upcoming.find(u => u.id === 'u1').onBoard, /0\/4 sessions done/);
 });
 
+test('a test or quiz gets its own priority, not "high"', async () => {
+  const { env, cloud } = setup();
+  const { call } = await connect(env);
+  const r = await call('add_task', { title: 'APUSH Unit 4 test', date: addDays(today, 1), priority: 'test' });
+  const id = r.task?.id ?? r.id ?? Object.keys(cloud.tasks).find(k => JSON.parse(cloud.tasks[k]).title === 'APUSH Unit 4 test');
+  assert.equal(JSON.parse(cloud.tasks[id]).priority, 'test');
+  const s = await call('get_schedule', { days: 2 });
+  assert.equal(s.days[1].tasks.find(t => t.title === 'APUSH Unit 4 test').priority, 'test');
+});
+
 test('mistakes come back as readable tool errors', async () => {
   const { env } = setup();
   const { call } = await connect(env);

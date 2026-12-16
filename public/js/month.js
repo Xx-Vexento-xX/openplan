@@ -117,6 +117,7 @@ function dotClass(item) {
   if (item.kind === 'due') return ' month-dot--due';
   if (item.done) return ' month-dot--done';
   if (item.priority === 'high') return ' month-dot--high';
+  if (item.priority === 'test') return ' month-dot--test';
   return '';
 }
 
@@ -135,6 +136,7 @@ function pill(item) {
   const cls = ['month-pill'];
   if (item.done) cls.push('month-pill--done');
   if (item.priority === 'high') cls.push('month-pill--high');
+  if (item.priority === 'test') cls.push('month-pill--test');
   if (item.ruleId) cls.push('month-pill--repeat');
   return `<span class="${cls.join(' ')}">${esc(item.title)}</span>`;
 }

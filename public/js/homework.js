@@ -144,6 +144,7 @@ function card(a, today) {
   }
   if (a.estMin) meta.push(`<span class="muted-text"><i class="bi bi-clock" aria-hidden="true"></i> ${esc(formatMinutes(a.estMin))}</span>`);
   if (a.priority === 'high') meta.push('<span class="badge badge--danger">High</span>');
+  if (a.priority === 'test') meta.push('<span class="badge badge--test">Test</span>');
 
   const dots = sessions.length ? `
     <div class="hw-sessions">
@@ -270,6 +271,7 @@ export function openAssignmentEditor(assignment = null) {
               <option value="low">Low</option>
               <option value="normal">Normal</option>
               <option value="high">High</option>
+              <option value="test">Test / quiz</option>
             </select>
           </div>
         </div>

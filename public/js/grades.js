@@ -563,6 +563,7 @@ function openPlanner(section, item, returnTo = null) {
               <option value="low">Low</option>
               <option value="normal">Normal</option>
               <option value="high">High</option>
+              <option value="test">Test / quiz</option>
             </select>
           </div>
         </div>
