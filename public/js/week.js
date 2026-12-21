@@ -105,7 +105,7 @@ function renderLoad(days, today) {
   const ahead = days.filter(d => d >= today);
   const open = [...new Map(ahead.flatMap(d => dayItems(d)).map(t => [t.id, t])).values()]
     .filter(t => !t.done);
-  const load = classifyLoad(open, ahead.length);
+  const load = classifyLoad(open, ahead.length, store.getSettings().loadMeter);
   if (!load) { box.hidden = true; return; }
 
   box.hidden = false;
@@ -118,15 +118,18 @@ function renderLoad(days, today) {
     box.title = `Nothing open for the rest of ${ahead.length === 7 ? 'this week' : 'the week'}.`;
     box.innerHTML = `
       <span class="week-load-bars" aria-hidden="true">${bars}</span>
-      <span class="week-load-label">Empty schedule</span>
+      <span class="week-load-label">${esc(load.label)}</span>
       <button class="btn btn--xs week-load-study" type="button" data-study="${ahead[0]}">
         <i class="bi bi-book" aria-hidden="true"></i> ${esc(study.title)}?
       </button>`;
     return;
   }
 
-  box.title = `About ${formatMinutes(load.minutes) || '0m'} of open work over ${load.days} ${load.days === 1 ? 'day' : 'days'} `
-    + `(~${formatMinutes(load.minutesPerDay) || '0m'} a day). Tasks with no time set count as 25m.`;
+  const over = `${load.days} ${load.days === 1 ? 'day' : 'days'}`;
+  box.title = load.by === 'items'
+    ? `${load.openItems} open ${load.openItems === 1 ? 'item' : 'items'} over ${over} (~${load.itemsPerDay} a day). Change the levels in Settings > Appearance.`
+    : `About ${formatMinutes(load.minutes) || '0m'} of open work over ${over} `
+      + `(~${formatMinutes(load.minutesPerDay) || '0m'} a day). Tasks with no time set count as 25m. Change the levels in Settings > Appearance.`;
   box.innerHTML = `
     <span class="week-load-bars" aria-hidden="true">${bars}</span>
     <span class="week-load-label">${esc(load.label)}</span>`;

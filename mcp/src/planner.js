@@ -144,7 +144,7 @@ function loadOver(state, dates) {
     state.tasks.filter(t => !t.done && covers(t, d)).forEach(t => open.set(t.id, t));
     occurrencesOn(state, d).filter(o => !o.done).forEach(o => open.set(o.id, o));
   }
-  return classifyLoad([...open.values()], dates.length);
+  return classifyLoad([...open.values()], dates.length, settingsOf(state).loadMeter);
 }
 
 export function homework(state, status, today) {

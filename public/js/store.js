@@ -49,6 +49,9 @@ export const DEFAULT_SETTINGS = {
   // The board's task groups, [{ id, name, color }] in display order. Kept in
   // settings so they sync and import through the section that already exists.
   taskGroups: [],
+  // The week toolbar's "how full is it" pill: measure, levels and labels
+  // (load.js; null = its defaults). Edited under Settings > Appearance.
+  loadMeter: null,
   settingsVersion: SETTINGS_VERSION,
 };
 

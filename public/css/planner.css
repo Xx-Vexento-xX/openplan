@@ -127,8 +127,27 @@
 
 .week-load-label { font-weight: 600; color: var(--load); }
 .week-load[data-level="0"] .week-load-label { color: var(--text-2); }
-.week-load[data-level="5"] .week-load-label { letter-spacing: 0.02em; text-transform: uppercase; }
+.week-load[data-level="5"] .week-load-label { letter-spacing: 0.02em; }
 .week-load-study { margin-left: 2px; }
+
+/* Settings > Appearance: one row per meter level, drawn with the pill's own
+   bars and colour so each row previews what the toolbar will show. */
+.meter-levels { display: flex; flex-direction: column; gap: 6px; padding: 6px 0 10px; }
+.meter-level {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 180px;
+  align-items: center;
+  gap: 10px;
+  padding: 0; border: none; background: none; height: auto;
+}
+.meter-level .meter-label { color: var(--load, var(--text-2)); font-weight: 600; }
+.meter-when { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--text-3); white-space: nowrap; }
+.meter-limit { width: 64px; padding-inline: 8px; }
+.meter-by { width: auto; }
+@media (max-width: 560px) {
+  .meter-level { grid-template-columns: auto minmax(0, 1fr); }
+  .meter-when { grid-column: 2; }
+}
 
 /* An empty day still ahead offers a study session instead of a bare dash. */
 .day-empty--study {

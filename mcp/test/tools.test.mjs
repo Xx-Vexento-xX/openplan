@@ -470,6 +470,15 @@ test('a test or quiz gets its own priority, not "high"', async () => {
   assert.equal(s.days[1].tasks.find(t => t.title === 'APUSH Unit 4 test').priority, 'test');
 });
 
+test('get_schedule reports the meter with the user\'s own levels and labels', async () => {
+  const { env, cloud } = setup();
+  cloud.settings.loadMeter = JSON.stringify({ by: 'items', limits: { items: [0.1, 0.2, 0.3, 0.4] }, labels: ['Nada', 'a', 'b', 'c', 'd', 'Cooked'] });
+  const { call } = await connect(env);
+  const s = await call('get_schedule', { days: 1 });
+  assert.equal(s.load.by, 'items');
+  assert.equal(s.load.label, 'Cooked');
+});
+
 test('mistakes come back as readable tool errors', async () => {
   const { env } = setup();
   const { call } = await connect(env);
