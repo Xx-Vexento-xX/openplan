@@ -273,7 +273,7 @@ without either module knowing the other exists.
 ## Design
 
 The look, the design tokens and the brightness/accent theming are borrowed from
-[BookWare](https://github.com/DaEpickid540/BookWare) so the two read as one
+[BookWare](https://github.com/Xx-Vexento-xX/BookWare) so the two read as one
 family. `theme-preload.js` in particular is carried over close to intact — it
 derives every text tone from a contrast ratio against the actual background
 rather than from fixed hex values, which is what lets the brightness slider run
