@@ -658,6 +658,16 @@ html[data-theme="light"] .nav-item:hover { background: rgba(0,0,0,0.04); }
 
 textarea.text-input { resize: vertical; min-height: 70px; line-height: 1.55; }
 
+/* iOS Safari sizes native date inputs itself and ignores width: 100%, which
+   pushes them out of the modal. */
+.text-input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+}
+.text-input[type="date"]::-webkit-date-and-time-value { text-align: left; min-height: 1.5em; }
+
 .select-input {
   background: var(--bg-inset);
   border: 1px solid var(--border);
