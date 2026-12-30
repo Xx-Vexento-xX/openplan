@@ -23,7 +23,7 @@ const WRITE = { readOnlyHint: false, destructiveHint: false, idempotentHint: fal
 const DESTRUCTIVE = { ...WRITE, destructiveHint: true };
 
 const dateKey = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD');
-const priority = z.enum(['low', 'normal', 'high']);
+const priority = z.enum(['low', 'normal', 'high', 'test']).describe('"test" marks a test, quiz or exam (or studying for one): the board shows it in its own colour with a Test tag. Use it for those instead of "high".');
 const occurrenceId = z.string().regex(/^[^|]+\|\d{4}-\d{2}-\d{2}$/, '<ruleId>|<YYYY-MM-DD>');
 const weekday = z.union([z.number().int().min(0).max(6), z.string()]);
 

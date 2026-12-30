@@ -61,7 +61,7 @@ function openForm({ task, isNew, onDone }) {
           <input id="teTitle" class="text-input" value="${esc(task.title)}" autocomplete="off"
                  placeholder="${isNew ? 'What needs doing?' : ''}" />
           <p class="field-hint">
-            Shorthand: <kbd>#Class</kbd> <kbd>~45m</kbd> <kbd>!</kbd> high <kbd>?</kbd> low —
+            Shorthand: <kbd>#Class</kbd> <kbd>~45m</kbd> <kbd>!</kbd> high <kbd>?</kbd> low <kbd>;</kbd> test —
             these move into the fields below as you leave this box.
           </p>
         </div>
@@ -85,6 +85,7 @@ function openForm({ task, isNew, onDone }) {
               <option value="low">Low</option>
               <option value="normal">Normal</option>
               <option value="high">High</option>
+              <option value="test">Test / quiz</option>
             </select>
           </div>
           <div class="field">

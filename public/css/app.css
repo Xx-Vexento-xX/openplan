@@ -69,6 +69,13 @@
   --holiday-bg:     rgba(139, 111, 216, 0.12);
   --holiday-border: rgba(139, 111, 216, 0.28);
 
+  /* Tests and quizzes: pink, so they stand out from high priority (red) and
+     from due dates (amber) without reading as either. */
+  --test-base:   #d6589f;
+  --test-text:   var(--test-base);
+  --test-bg:     rgba(214, 88, 159, 0.12);
+  --test-border: rgba(214, 88, 159, 0.30);
+
   /* Layout */
   --sidebar-w:        220px;
   --sidebar-collapsed: 56px;
@@ -106,6 +113,7 @@
     --warning-text: oklch(from var(--warning-base) var(--hue-l) calc(c * var(--hue-c)) h);
     --info-text:    oklch(from var(--info-base)    var(--hue-l) calc(c * var(--hue-c)) h);
     --holiday-text: oklch(from var(--holiday-base) var(--hue-l) calc(c * var(--hue-c)) h);
+    --test-text:    oklch(from var(--test-base)    var(--hue-l) calc(c * var(--hue-c)) h);
   }
 }
 
@@ -650,6 +658,16 @@ html[data-theme="light"] .nav-item:hover { background: rgba(0,0,0,0.04); }
 
 textarea.text-input { resize: vertical; min-height: 70px; line-height: 1.55; }
 
+/* iOS Safari sizes native date inputs itself and ignores width: 100%, which
+   pushes them out of the modal. */
+.text-input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+}
+.text-input[type="date"]::-webkit-date-and-time-value { text-align: left; min-height: 1.5em; }
+
 .select-input {
   background: var(--bg-inset);
   border: 1px solid var(--border);
@@ -798,6 +816,7 @@ textarea.text-input { resize: vertical; min-height: 70px; line-height: 1.55; }
 .badge--danger  { background: var(--danger-bg);  color: var(--danger-text);  border: 1px solid var(--danger-border); }
 .badge--warning { background: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border); }
 .badge--info    { background: var(--info-bg);    color: var(--info-text);    border: 1px solid var(--info-border); }
+.badge--test    { background: var(--test-bg);    color: var(--test-text);    border: 1px solid var(--test-border); }
 .badge--neutral { background: var(--bg-inset);   color: var(--text-3);       border: 1px solid var(--border); }
 .badge--dot::before { content: ''; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
 

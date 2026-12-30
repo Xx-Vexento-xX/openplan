@@ -3,7 +3,10 @@
 // size) is wired by theme.js; this file owns the rest.
 
 import * as store from './store.js';
-import { el, toast, confirmDialog } from './ui.js';
+import { el, esc, toast, confirmDialog } from './ui.js';
+import { DEFAULT_LOAD_METER, LABEL_MAX, loadMeterConfig, classifyLoad } from './load.js';
+import { occurrencesOn } from './recurring.js';
+import { todayKey, weekDays } from './dates.js';
 
 export function render() {
   const page = el('settingsPage');
@@ -15,6 +18,7 @@ export function render() {
   el('setDoneLast').checked = !!s.showDoneLast;
   el('setHolidays').checked = !!s.showHolidays;
   el('setSessionLen').value = String(s.defaultSessionMin);
+  renderMeter(s);
 
   const st = store.getState();
   el('dataSummary').textContent =
@@ -49,8 +53,88 @@ function initSettingsTabs() {
   show('general');
 }
 
+// ── Schedule meter ───────────────────────────────────────────────────────────
+//
+// Every store change re-renders this page, so the level rows are only rebuilt
+// when the saved meter differs from what is on screen. Otherwise a save on
+// blur would replace the field focus just moved to.
+let shownMeter = '';
+
+function meterNow() {
+  const today = todayKey();
+  const days = weekDays(today, store.getSettings().weekStart).filter(d => d >= today);
+  const open = new Map();
+  for (const d of days) {
+    [...occurrencesOn(d), ...store.tasksOn(d)].filter(t => !t.done).forEach(t => open.set(t.id, t));
+  }
+  return classifyLoad([...open.values()], days.length, store.getSettings().loadMeter);
+}
+
+function renderMeter(s) {
+  const m = loadMeterConfig(s.loadMeter);
+  const key = JSON.stringify(m);
+  if (key !== shownMeter) {
+    shownMeter = key;
+    el('meterBy').value = m.by;
+    const unit = m.by === 'items' ? 'items a day' : 'min a day';
+    const limits = m.limits[m.by];
+    const bars = (level) => [1, 2, 3, 4, 5]
+      .map(n => `<span class="week-load-bar${n <= level ? ' on' : ''}"></span>`).join('');
+    el('meterLevels').innerHTML = m.labels.map((label, level) => {
+      let when;
+      if (level === 0) when = '<span class="meter-when">Nothing open</span>';
+      else if (level === 5) when = `<span class="meter-when">More than ${esc(String(limits[3]))} ${unit}</span>`;
+      else when = `<label class="meter-when">Up to
+          <input class="text-input meter-limit" type="number" min="${m.by === 'items' ? '0.5' : '5'}" step="${m.by === 'items' ? '0.5' : '5'}"
+                 data-limit="${level - 1}" value="${esc(String(limits[level - 1]))}" aria-label="Level ${level} upper limit" />
+          ${unit}</label>`;
+      return `
+        <div class="meter-level week-load" data-level="${level}">
+          <span class="week-load-bars" aria-hidden="true">${bars(level)}</span>
+          <input class="text-input meter-label" type="text" maxlength="${LABEL_MAX}" data-label="${level}"
+                 value="${esc(label)}" placeholder="${esc(DEFAULT_LOAD_METER.labels[level])}" aria-label="Level ${level} text" />
+          ${when}
+        </div>`;
+    }).join('');
+  }
+  const now = meterNow();
+  el('meterNow').textContent = now
+    ? `This week right now: ${now.by === 'items' ? `~${now.itemsPerDay} items` : `~${now.minutesPerDay} min`} a day, so it says “${now.label}”.`
+    : 'The week is over, so there is nothing to rate.';
+}
+
+/** Reads the rows back. Limits that do not rise are refused rather than
+ *  sorted, since sorting would quietly move a label to another level. */
+function saveMeter() {
+  const m = loadMeterConfig(store.getSettings().loadMeter);
+  const limits = [...el('meterLevels').querySelectorAll('[data-limit]')].map(i => Number(i.value));
+  if (limits.some(n => !(n > 0)) || limits.some((n, i) => i && n <= limits[i - 1])) {
+    toast('Each level needs a higher limit than the one before it', 'danger');
+    shownMeter = '';
+    render();
+    return;
+  }
+  const labels = [...el('meterLevels').querySelectorAll('[data-label]')].map(i => i.value.trim());
+  const next = { by: m.by, limits: { ...m.limits, [m.by]: limits }, labels: labels.map((l, i) => l || DEFAULT_LOAD_METER.labels[i]) };
+  shownMeter = JSON.stringify(loadMeterConfig(next));
+  store.setSetting('loadMeter', next);
+}
+
+function initMeter() {
+  el('meterLevels').addEventListener('change', saveMeter);
+  el('meterBy').addEventListener('change', (e) => {
+    const m = loadMeterConfig(store.getSettings().loadMeter);
+    store.setSetting('loadMeter', { ...m, by: e.target.value });
+  });
+  el('meterReset').addEventListener('click', () => {
+    store.setSetting('loadMeter', null);
+    toast('Schedule meter reset', 'success');
+  });
+}
+
 export function initSettingsPage() {
   initSettingsTabs();
+  initMeter();
   el('setWeekStart').addEventListener('change', (e) =>
     store.setSetting('weekStart', Number(e.target.value)));
 

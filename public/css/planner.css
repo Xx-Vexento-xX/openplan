@@ -127,8 +127,27 @@
 
 .week-load-label { font-weight: 600; color: var(--load); }
 .week-load[data-level="0"] .week-load-label { color: var(--text-2); }
-.week-load[data-level="5"] .week-load-label { letter-spacing: 0.02em; text-transform: uppercase; }
+.week-load[data-level="5"] .week-load-label { letter-spacing: 0.02em; }
 .week-load-study { margin-left: 2px; }
+
+/* Settings > Appearance: one row per meter level, drawn with the pill's own
+   bars and colour so each row previews what the toolbar will show. */
+.meter-levels { display: flex; flex-direction: column; gap: 6px; padding: 6px 0 10px; }
+.meter-level {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 180px;
+  align-items: center;
+  gap: 10px;
+  padding: 0; border: none; background: none; height: auto;
+}
+.meter-level .meter-label { color: var(--load, var(--text-2)); font-weight: 600; }
+.meter-when { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--text-3); white-space: nowrap; }
+.meter-limit { width: 64px; padding-inline: 8px; }
+.meter-by { width: auto; }
+@media (max-width: 560px) {
+  .meter-level { grid-template-columns: auto minmax(0, 1fr); }
+  .meter-when { grid-column: 2; }
+}
 
 /* An empty day still ahead offers a study session instead of a bare dash. */
 .day-empty--study {
@@ -341,6 +360,8 @@
 }
 .task--high::before { background: var(--danger-text); }
 .task--low::before  { background: var(--info-text); }
+.task--test::before { background: var(--test-text); width: 3px; }
+.task-tag--test { color: var(--test-text); border-color: var(--test-border); font-weight: 600; }
 
 /* The tick control is a square button carrying a small circle, not a circular
    button. Splitting the two lets the hit area grow to something reachable with
@@ -738,6 +759,7 @@ body.board-dragging, body.board-dragging * { cursor: grabbing !important; }
   text-overflow: ellipsis;
 }
 .month-pill--high   { border-left-color: var(--danger-text); }
+.month-pill--test   { border-left-color: var(--test-text); color: var(--test-text); }
 .month-pill--repeat { border-left-color: var(--info-text); }
 .month-pill--due {
   border-left-color: var(--warning-text);
@@ -765,6 +787,7 @@ body.board-dragging, body.board-dragging * { cursor: grabbing !important; }
 .month-dot--due  { background: var(--warning-text); }
 .month-dot--holiday { background: var(--holiday-text); }
 .month-dot--high { background: var(--danger-text); }
+.month-dot--test { background: var(--test-text); }
 .month-dot--done { background: var(--success-text); opacity: 0.6; }
 
 /* ── DAY SHEET (month cell → modal) ──────────────────────────── */

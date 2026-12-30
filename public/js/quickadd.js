@@ -2,6 +2,7 @@
 //
 // "Lab writeup #Chem ~45m !" is one keystroke path to a high-priority,
 // 45-minute Chemistry task, without reaching for four separate fields.
+// A lone ";" marks a test or quiz ("Unit 4 #APUSH ;"), "?" a low priority.
 //
 // The form applies this when the title loses focus, so the tokens visibly move
 // into the fields they set rather than being silently swallowed on save. That
@@ -36,7 +37,8 @@ export function parseQuickAdd(raw) {
 
   // Priority markers only count as markers when they stand alone or trail the
   // line, so "Fix bug!" keeps its exclamation mark and "Fix bug !" does not.
-  if (/(^|\s)!!?(\s|$)/.test(text))      { priority = 'high'; text = text.replace(/(^|\s)!!?(\s|$)/, ' '); }
+  if (/(^|\s);(\s|$)/.test(text))        { priority = 'test'; text = text.replace(/(^|\s);(\s|$)/, ' '); }
+  else if (/(^|\s)!!?(\s|$)/.test(text)) { priority = 'high'; text = text.replace(/(^|\s)!!?(\s|$)/, ' '); }
   else if (/(^|\s)\?(\s|$)/.test(text))  { priority = 'low';  text = text.replace(/(^|\s)\?(\s|$)/, ' '); }
 
   return {

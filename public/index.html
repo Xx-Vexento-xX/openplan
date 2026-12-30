@@ -483,6 +483,34 @@
             <div class="settings-body" id="appearanceSettings"></div>
           </div>
 
+          <div class="settings-section" data-tab="appearance">
+            <div class="settings-section-header">
+              <div>
+                <div class="settings-section-title">Schedule meter</div>
+                <div class="settings-section-sub">The pill in the week toolbar: what it counts, when each level kicks in, and what it says.</div>
+              </div>
+            </div>
+            <div class="settings-body">
+              <div class="settings-row">
+                <div>
+                  <div class="settings-label">Measure</div>
+                  <div class="settings-hint">Counted over the days left in the week, from today.</div>
+                </div>
+                <select id="meterBy" class="select-input meter-by">
+                  <option value="minutes">Minutes of work a day</option>
+                  <option value="items">Open items a day</option>
+                </select>
+              </div>
+              <div class="meter-levels" id="meterLevels"></div>
+              <div class="settings-row">
+                <div class="settings-hint" id="meterNow">—</div>
+                <button class="btn btn--sm btn--ghost" id="meterReset" type="button">
+                  <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset
+                </button>
+              </div>
+            </div>
+          </div>
+
           <div class="settings-section" data-tab="data">
             <div class="settings-section-header">
               <div>

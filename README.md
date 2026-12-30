@@ -54,6 +54,7 @@ priority is still one line of typing:
 | `~45m`, `~1h`, `~1.5h` | how long it needs |
 | `!` | high priority |
 | `?` | low priority |
+| `;` | a test or quiz: its own pink rail and a Test tag |
 
 The tokens are absorbed when the title loses focus, so they visibly move into the
 fields they set rather than being swallowed on save — shorthand that edits state
